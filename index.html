@@ -51,6 +51,15 @@
             gap: 0.25rem;
         }
         
+        /* ESTILO PARA A LOGO */
+        .logo-img {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+        
         .sushi-icon {
             font-size: 2.8rem;
             filter: drop-shadow(0 2px 8px rgba(232,124,42,0.4));
@@ -334,6 +343,7 @@
             .hero h1 { font-size: 3.2rem; }
             .tab-btn { font-size: 0.8rem; padding: 0.6rem 1.3rem; }
             .section-title { font-size: 1.9rem; }
+            .logo-img { max-width: 260px; }
         }
 
         @media (min-width: 768px) {
@@ -347,10 +357,26 @@
 <body>
 <div class="container">
     <div class="hero">
+        
+        <!-- ================================================ -->
+        <!-- 👇👇👇 COLOQUE SUA LOGO AQUI 👇👇👇 -->
+        <!-- ================================================ -->
+        
         <div class="brand">
+            <!-- 
+                OPÇÃO 1: DESCOMENTE ESTA LINHA E COMENTE O ÍCONE E O TÍTULO ABAIXO
+                <img src="images/logo-sushie.png" alt="Sushie" class="logo-img">
+            -->
+            
+            <!-- OPÇÃO 2: OU DEIXE ESTES COMO ESTÃO (texto e ícone) -->
             <div class="sushi-icon">🍣</div>
             <h1>SUSHIE</h1>
         </div>
+        
+        <!-- ================================================ -->
+        <!-- 👆👆👆 COLOQUE SUA LOGO AQUI 👆👆👆 -->
+        <!-- ================================================ -->
+        
         <div class="location-tag">
             <span>📍 TEMPLE BAR · DUBLIN</span>
             <span>🍱 JAPANESE · SUSHI</span>
@@ -401,131 +427,124 @@
 </div>
 
 <script>
-    // Images (Base64 ilustrações para sushi)
-    const sushiImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%231a3535'/%3E%3Ccircle cx='120' cy='120' r='35' fill='%23e87c2a'/%3E%3Crect x='200' y='100' width='100' height='40' rx='10' fill='%23f5a623'/%3E%3C/svg%3E";
-    const rollImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%232a4a4a'/%3E%3Cpath d='M100 120 L150 90 L200 120 L150 150Z' fill='%23f5a623'/%3E%3Crect x='230' y='105' width='80' height='30' rx='8' fill='%23e87c2a'/%3E%3C/svg%3E";
-    const starterImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%231d3d3d'/%3E%3Ccircle cx='180' cy='120' r='40' fill='%23d47a2c'/%3E%3C/svg%3E";
-    const drinkImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%23254545'/%3E%3Crect x='150' y='90' width='100' height='80' fill='%23e87c2a'/%3E%3C/svg%3E";
-    const dessertImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%23203f3f'/%3E%3Ccircle cx='200' cy='120' r='45' fill='%23f5a623'/%3E%3C/svg%3E";
-
-    function createCard(name, price, desc, allergen, imgSrc) {
-        return { name, price, desc, allergen, img: imgSrc };
+    function createCard(name, price, desc, allergen, imgPath) {
+        return { name, price, desc, allergen, img: imgPath };
     }
 
     // ======================== COMBOS ========================
     const combos = [
-        createCard("🍱 Combo Student", "€24.50", "19 peças: 8 Uramaki Philadelphia + 1 Temaki Philadelphia + 10 Hot Rolls", "Gluten, Milk", sushiImg),
-        createCard("🌱 Combo Vegetarian", "€27.90", "17 peças - Vegan! Temaki Shimeji + 8 Uramaki Manga & Abacate + 8 Hosomaki Pepino", "Vegan", sushiImg),
-        createCard("🔥 Combo Hot", "€27.90", "19 peças: 8 Uramaki Salmon Grelhado + Cream Cheese + 1 Temaki Hot + 10 Hot Rolls", "Gluten, Fish, Milk", sushiImg),
-        createCard("🐟 Combo Salmon", "€35.90", "24 peças: 6 Sashimi Salmon + 4 Nigiri Salmon + 4 Joe Salmon + 10 Hot Rolls", "Gluten, Fish, Milk", sushiImg),
-        createCard("🏝️ Combo Lombok", "€37.90", "26 peças: 6 Sashimi + 8 Uramaki Philadelphia + 2 Temaki + 10 Hot Rolls", "Gluten, Milk", sushiImg),
-        createCard("🍀 Combo Dublin", "€44.90", "36 peças: Sashimi + Uramaki + Nigiri + Hot Rolls", "Gluten, Fish, Milk, Crustaceans", sushiImg),
-        createCard("🎓 Combo Cork", "€47.90", "46 peças: Sashimi + Uramaki Philadelphia + Uramaki Salmon Grelhado + Hosomaki + Hot Rolls", "Gluten, Fish, Milk", sushiImg),
-        createCard("🇧🇷 Combo Itamambuca", "€65.90", "62 peças: Sashimi Salmão/Atum + Uramaki + Hosomaki + Nigiri + Hot Rolls + Hot VIP", "Gluten, Fish, Milk, Crustaceans", sushiImg),
-        createCard("🏆 Combo Sushie", "€55.50", "50 peças: 12 Sashimi + Uramaki + Hosomaki + Nigiri + 10 Hot Rolls", "Gluten, Fish, Milk, Crustaceans", sushiImg),
-        createCard("📦 Full Combo", "€48.90", "56 peças: 8 Sashimi + Futomaki + Uramaki + Joe + Nigiri + 12 Hot Roll + 12 Hot VIP", "Gluten, Fish, Milk", sushiImg),
-        createCard("⭐ Special Friday", "€36.50", "32 peças: 4 Sashimi + 8 Uramaki Philadelphia + 4 Joe Salmon + 4 Joe Prawns + 12 Hot VIP", "Gluten, Fish, Crustaceans", sushiImg),
-        createCard("⭐ Special Saturday", "€35.80", "32 peças: 4 Sashimi + 8 Uramaki Philadelphia + 4 Hosomaki + 6 Joe + 10 Spring Rolls", "Gluten, Fish", sushiImg),
-        createCard("⭐ Special Sunday", "€42.50", "41 peças: 10 Sashimi + 8 Uramaki + 6 Joe + 6 Gyoza + 10 Hot Rolls + Temaki", "Gluten, Fish, Milk", sushiImg),
-        createCard("⭐ Special Thursday", "€35.00", "26 peças - Oferta especial de quinta-feira", "Gluten, Fish, Milk", sushiImg)
+        createCard("🍱 Combo Student", "€24.50", "19 peças: 8 Uramaki Philadelphia + 1 Temaki Philadelphia + 10 Hot Rolls", "Gluten, Milk", "images/combos/combo-student.jpg"),
+        createCard("🌱 Combo Vegetarian", "€27.90", "17 peças - Vegan! Temaki Shimeji + 8 Uramaki Manga & Abacate + 8 Hosomaki Pepino", "Vegan", "images/combos/combo-vegetarian.jpg"),
+        createCard("🔥 Combo Hot", "€27.90", "19 peças: 8 Uramaki Salmon Grelhado + Cream Cheese + 1 Temaki Hot + 10 Hot Rolls", "Gluten, Fish, Milk", "images/combos/combo-hot.jpg"),
+        createCard("🐟 Combo Salmon", "€35.90", "24 peças: 6 Sashimi Salmon + 4 Nigiri Salmon + 4 Joe Salmon + 10 Hot Rolls", "Gluten, Fish, Milk", "images/combos/combo-salmon.jpg"),
+        createCard("🏝️ Combo Lombok", "€37.90", "26 peças: 6 Sashimi + 8 Uramaki Philadelphia + 2 Temaki + 10 Hot Rolls", "Gluten, Milk", "images/combos/combo-lombok.jpg"),
+        createCard("🍀 Combo Dublin", "€44.90", "36 peças: Sashimi + Uramaki + Nigiri + Hot Rolls", "Gluten, Fish, Milk, Crustaceans", "images/combos/combo-dublin.jpg"),
+        createCard("🎓 Combo Cork", "€47.90", "46 peças: Sashimi + Uramaki Philadelphia + Uramaki Salmon Grelhado + Hosomaki + Hot Rolls", "Gluten, Fish, Milk", "images/combos/combo-cork.jpg"),
+        createCard("🇧🇷 Combo Itamambuca", "€65.90", "62 peças: Sashimi Salmão/Atum + Uramaki + Hosomaki + Nigiri + Hot Rolls + Hot VIP", "Gluten, Fish, Milk, Crustaceans", "images/combos/combo-itamambuca.jpg"),
+        createCard("🏆 Combo Sushie", "€55.50", "50 peças: 12 Sashimi + Uramaki + Hosomaki + Nigiri + 10 Hot Rolls", "Gluten, Fish, Milk, Crustaceans", "images/combos/combo-sushie.jpg"),
+        createCard("📦 Full Combo", "€48.90", "56 peças: 8 Sashimi + Futomaki + Uramaki + Joe + Nigiri + 12 Hot Roll + 12 Hot VIP", "Gluten, Fish, Milk", "images/combos/combo-full.jpg"),
+        createCard("⭐ Special Friday", "€36.50", "32 peças: 4 Sashimi + 8 Uramaki Philadelphia + 4 Joe Salmon + 4 Joe Prawns + 12 Hot VIP", "Gluten, Fish, Crustaceans", "images/combos/special-friday.jpg"),
+        createCard("⭐ Special Saturday", "€35.80", "32 peças: 4 Sashimi + 8 Uramaki Philadelphia + 4 Hosomaki + 6 Joe + 10 Spring Rolls", "Gluten, Fish", "images/combos/special-saturday.jpg"),
+        createCard("⭐ Special Sunday", "€42.50", "41 peças: 10 Sashimi + 8 Uramaki + 6 Joe + 6 Gyoza + 10 Hot Rolls + Temaki", "Gluten, Fish, Milk", "images/combos/special-sunday.jpg"),
+        createCard("⭐ Special Thursday", "€35.00", "26 peças - Oferta especial de quinta-feira", "Gluten, Fish, Milk", "images/combos/special-thursday.jpg")
     ];
 
     // ======================== TODAY'S SPECIAL ========================
     const special = [
-        createCard("📅 Special of The Day", "€25.90", "30 peças ou 60 peças: Sashimi Salmon + Uramaki Ebi Tempura + Uramaki California + Hosomaki Salmon + Nigiri Salmon + Hot Rolls + Hot VIP", "Check allergens", sushiImg)
+        createCard("📅 Special of The Day", "€25.90", "30 peças ou 60 peças: Sashimi Salmon + Uramaki Ebi Tempura + Uramaki California + Hosomaki Salmon + Nigiri Salmon + Hot Rolls + Hot VIP", "Check allergens", "images/combos/special-of-the-day.jpg")
     ];
 
     // ======================== STARTERS ========================
     const starters = [
-        createCard("Ceviche Seafood", "€17.50", "Mix de frutos do mar frescos com limão e coentro", "Fish, Crustaceans", starterImg),
-        createCard("Carpaccio Salmon", "€16.50", "10 fatias de salmão com gergelim e cebolinha", "Fish, Sesame", starterImg),
-        createCard("Sunomomo", "€7.50", "Salada refrescante de pepino com vinagre", "Vegan option", starterImg),
-        createCard("Tempura Prawns", "€12.50", "6 camarões empanados e fritos", "Crustaceans, Gluten", starterImg),
-        createCard("Gyoza Dumpling", "€7.50", "6 unidades - Frango, Porco ou Vegetais", "Gluten", starterImg),
-        createCard("Spring Rolls", "€6.50", "6 rolinhos primavera crocantes", "Gluten", starterImg),
-        createCard("Shimeji", "€7.50", "Cogumelos shimeji salteados", "Vegan", starterImg),
-        createCard("Missoshiro", "€4.50", "Sopa de missô tradicional com tofu e algas", "Soy, Vegan option", starterImg)
+        createCard("Ceviche Seafood", "€17.50", "Mix de frutos do mar frescos com limão e coentro", "Fish, Crustaceans", "images/starters/ceviche-seafood.jpg"),
+        createCard("Carpaccio Salmon", "€16.50", "10 fatias de salmão com gergelim e cebolinha", "Fish, Sesame", "images/starters/carpaccio-salmon.jpg"),
+        createCard("Sunomomo", "€7.50", "Salada refrescante de pepino com vinagre", "Vegan option", "images/starters/sunomomo.jpg"),
+        createCard("Tempura Prawns", "€12.50", "6 camarões empanados e fritos", "Crustaceans, Gluten", "images/starters/tempura-prawns.jpg"),
+        createCard("Gyoza Dumpling", "€7.50", "6 unidades - Frango, Porco ou Vegetais", "Gluten", "images/starters/gyoza-dumpling.jpg"),
+        createCard("Spring Rolls", "€6.50", "6 rolinhos primavera crocantes", "Gluten", "images/starters/spring-rolls.jpg"),
+        createCard("Shimeji", "€7.50", "Cogumelos shimeji salteados", "Vegan", "images/starters/shimeji.jpg"),
+        createCard("Missoshiro", "€4.50", "Sopa de missô tradicional com tofu e algas", "Soy, Vegan option", "images/starters/missoshiro.jpg")
     ];
 
     // ======================== SASHIMI ========================
     const sashimi = [
-        createCard("Salmon Sashimi", "€10.00", "6 fatias de salmão fresco", "Fish", sushiImg),
-        createCard("Salmon Belly Sashimi", "€13.50", "6 fatias de barriga de salmão - extra cremoso", "Fish", sushiImg),
-        createCard("Tuna Sashimi", "€12.00", "6 fatias de atum fresco", "Fish", sushiImg),
-        createCard("Mix Seafood Sashimi", "€17.90", "Salmão, Atum, Camarão e Crab Stick", "Fish, Crustaceans", sushiImg)
+        createCard("Salmon Sashimi", "€10.00", "6 fatias de salmão fresco", "Fish", "images/sashimi/sashimi-salmon.jpg"),
+        createCard("Salmon Belly Sashimi", "€13.50", "6 fatias de barriga de salmão - extra cremoso", "Fish", "images/sashimi/sashimi-salmon-belly.jpg"),
+        createCard("Tuna Sashimi", "€12.00", "6 fatias de atum fresco", "Fish", "images/sashimi/sashimi-tuna.jpg"),
+        createCard("Mix Seafood Sashimi", "€17.90", "Salmão, Atum, Camarão e Crab Stick", "Fish, Crustaceans", "images/sashimi/sashimi-mix-seafood.jpg")
     ];
 
     // ======================== NIGIRI ========================
     const nigiri = [
-        createCard("Salmon Nigiri", "€8.00", "2 peças - Salmão sobre arroz", "Fish", sushiImg),
-        createCard("Flambe Salmon Nigiri", "€8.00", "2 peças - Salmão flambado", "Fish", sushiImg),
-        createCard("Prawns Nigiri", "€8.00", "2 peças - Camarão", "Crustaceans", sushiImg),
-        createCard("Crab Sticks Nigiri", "€8.00", "2 peças - Kani kama", "Crustaceans", sushiImg),
-        createCard("Octopus Nigiri", "€8.00", "2 peças - Polvo", "Molluscs", sushiImg),
-        createCard("Eel Nigiri", "€8.00", "2 peças - Enguia com molho teriyaki", "Fish", sushiImg),
-        createCard("Avocado Nigiri", "€8.00", "2 peças - Abacate (Vegan)", "Vegan", sushiImg),
-        createCard("Cucumber Nigiri", "€8.00", "2 peças - Pepino (Vegan)", "Vegan", sushiImg)
+        createCard("Salmon Nigiri", "€8.00", "2 peças - Salmão sobre arroz", "Fish", "images/nigiri/nigiri-salmon.jpg"),
+        createCard("Flambe Salmon Nigiri", "€8.00", "2 peças - Salmão flambado", "Fish", "images/nigiri/nigiri-salmon-flambe.jpg"),
+        createCard("Prawns Nigiri", "€8.00", "2 peças - Camarão", "Crustaceans", "images/nigiri/nigiri-prawns.jpg"),
+        createCard("Crab Sticks Nigiri", "€8.00", "2 peças - Kani kama", "Crustaceans", "images/nigiri/nigiri-crab-sticks.jpg"),
+        createCard("Octopus Nigiri", "€8.00", "2 peças - Polvo", "Molluscs", "images/nigiri/nigiri-octopus.jpg"),
+        createCard("Eel Nigiri", "€8.00", "2 peças - Enguia com molho teriyaki", "Fish", "images/nigiri/nigiri-eel.jpg"),
+        createCard("Avocado Nigiri", "€8.00", "2 peças - Abacate (Vegan)", "Vegan", "images/nigiri/nigiri-avocado.jpg"),
+        createCard("Cucumber Nigiri", "€8.00", "2 peças - Pepino (Vegan)", "Vegan", "images/nigiri/nigiri-cucumber.jpg")
     ];
 
     // ======================== JOE GUNKAN ========================
     const gunkan = [
-        createCard("Joe Salmon", "€10.50", "Gunkan com salmão picante", "Fish, Sesame", sushiImg),
-        createCard("Joe Flambed", "€11.50", "Gunkan com salmão flambado", "Fish", sushiImg),
-        createCard("Joe Masago", "€11.00", "Gunkan com ovas de peixe", "Fish", sushiImg),
-        createCard("Joe Passion Fruit", "€10.00", "Gunkan com salmão e maracujá", "Fish", sushiImg),
-        createCard("Joe Prawns and Salmon", "€11.00", "Gunkan com camarão e salmão", "Fish, Crustaceans", sushiImg),
-        createCard("Joe Salmon and Strawberry", "€10.00", "Gunkan com salmão e morango", "Fish", sushiImg),
-        createCard("Joe Salmon and Shimeji", "€12.00", "Gunkan com salmão e cogumelos", "Fish", sushiImg),
-        createCard("Joe Flambed with Shimeji", "€11.00", "Gunkan flambado com cogumelos", "Fish", sushiImg)
+        createCard("Joe Salmon", "€10.50", "Gunkan com salmão picante", "Fish, Sesame", "images/gunkan/joe-salmon.jpg"),
+        createCard("Joe Flambed", "€11.50", "Gunkan com salmão flambado", "Fish", "images/gunkan/joe-flambed.jpg"),
+        createCard("Joe Masago", "€11.00", "Gunkan com ovas de peixe", "Fish", "images/gunkan/joe-masago.jpg"),
+        createCard("Joe Passion Fruit", "€10.00", "Gunkan com salmão e maracujá", "Fish", "images/gunkan/joe-passion-fruit.jpg"),
+        createCard("Joe Prawns and Salmon", "€11.00", "Gunkan com camarão e salmão", "Fish, Crustaceans", "images/gunkan/joe-prawns-salmon.jpg"),
+        createCard("Joe Salmon and Strawberry", "€10.00", "Gunkan com salmão e morango", "Fish", "images/gunkan/joe-salmon-strawberry.jpg"),
+        createCard("Joe Salmon and Shimeji", "€12.00", "Gunkan com salmão e cogumelos", "Fish", "images/gunkan/joe-salmon-shimeji.jpg"),
+        createCard("Joe Flambed with Shimeji", "€11.00", "Gunkan flambado com cogumelos", "Fish", "images/gunkan/joe-flambed-shimeji.jpg")
     ];
 
     // ======================== URAMAKI ========================
     const uramaki = [
-        createCard("Philadelphia", "€9.50", "8 peças - Salmão, cream cheese e pepino", "Fish, Milk", rollImg),
-        createCard("California", "€9.50", "8 peças - Kani, abacate, pepino e manga", "Crustaceans", rollImg),
-        createCard("Salmon & Avocado", "€9.50", "8 peças - Salmão e abacate", "Fish", rollImg),
-        createCard("Prawns with Cream Cheese", "€10.00", "8 peças - Camarão e cream cheese", "Crustaceans, Milk", rollImg),
-        createCard("Grilled Salmon with Cream Cheese", "€9.50", "8 peças - Salmão grelhado e cream cheese", "Fish, Milk", rollImg),
-        createCard("Salmon Philadelphia", "€10.00", "8 peças - Salmão e cream cheese", "Fish, Milk", rollImg),
-        createCard("Crab Sticks with Cream Cheese", "€9.50", "8 peças - Kani e cream cheese", "Crustaceans, Milk", rollImg),
-        createCard("Mango & Avocado", "€8.50", "8 peças - Manga e abacate (Vegan)", "Vegan", rollImg)
+        createCard("Philadelphia", "€9.50", "8 peças - Salmão, cream cheese e pepino", "Fish, Milk", "images/uramaki/uramaki-philadelphia.jpg"),
+        createCard("California", "€9.50", "8 peças - Kani, abacate, pepino e manga", "Crustaceans", "images/uramaki/uramaki-california.jpg"),
+        createCard("Salmon & Avocado", "€9.50", "8 peças - Salmão e abacate", "Fish", "images/uramaki/uramaki-salmon-avocado.jpg"),
+        createCard("Prawns with Cream Cheese", "€10.00", "8 peças - Camarão e cream cheese", "Crustaceans, Milk", "images/uramaki/uramaki-prawns-creamcheese.jpg"),
+        createCard("Grilled Salmon with Cream Cheese", "€9.50", "8 peças - Salmão grelhado e cream cheese", "Fish, Milk", "images/uramaki/uramaki-grilled-salmon.jpg"),
+        createCard("Salmon Philadelphia", "€10.00", "8 peças - Salmão e cream cheese", "Fish, Milk", "images/uramaki/uramaki-salmon-philadelphia.jpg"),
+        createCard("Crab Sticks with Cream Cheese", "€9.50", "8 peças - Kani e cream cheese", "Crustaceans, Milk", "images/uramaki/uramaki-crab-sticks.jpg"),
+        createCard("Mango & Avocado", "€8.50", "8 peças - Manga e abacate (Vegan)", "Vegan", "images/uramaki/uramaki-mango-avocado.jpg")
     ];
 
     // ======================== HOT ROLLS ========================
     const hotrolls = [
-        createCard("Hot Roll Traditional", "€9.00", "10 peças - Hot roll clássico", "Gluten", rollImg),
-        createCard("Hot Roll VIP", "€11.00", "10 peças - Hot roll especial", "Gluten, Fish", rollImg),
-        createCard("Dragon Rolls", "€18.50", "Camarão inside, abacate top com wasabi mayo e teriyaki", "Gluten, Soy", rollImg),
-        createCard("Rainbow Rolls", "€18.00", "Camarão e pepino inside, coberto com mix de peixes e abacate", "Gluten, Fish", rollImg),
-        createCard("Salmon Special Rolls", "€17.50", "Abacate e cream cheese inside, salmão top com wasabi mayo", "Gluten, Fish, Milk", rollImg),
-        createCard("Salmon Special Flambed Rolls", "€16.90", "Abacate e cream cheese inside, salmão flambado top", "Gluten, Fish, Milk", rollImg),
-        createCard("Prawns Tempura with Cucumber", "€12.50", "Camarão tempurá com pepino", "Gluten, Crustaceans", rollImg)
+        createCard("Hot Roll Traditional", "€9.00", "10 peças - Hot roll clássico", "Gluten", "images/hotrolls/hotroll-traditional.jpg"),
+        createCard("Hot Roll VIP", "€11.00", "10 peças - Hot roll especial", "Gluten, Fish", "images/hotrolls/hotroll-vip.jpg"),
+        createCard("Dragon Rolls", "€18.50", "Camarão inside, abacate top com wasabi mayo e teriyaki", "Gluten, Soy", "images/hotrolls/dragon-rolls.jpg"),
+        createCard("Rainbow Rolls", "€18.00", "Camarão e pepino inside, coberto com mix de peixes e abacate", "Gluten, Fish", "images/hotrolls/rainbow-rolls.jpg"),
+        createCard("Salmon Special Rolls", "€17.50", "Abacate e cream cheese inside, salmão top com wasabi mayo", "Gluten, Fish, Milk", "images/hotrolls/salmon-special-rolls.jpg"),
+        createCard("Salmon Special Flambed Rolls", "€16.90", "Abacate e cream cheese inside, salmão flambado top", "Gluten, Fish, Milk", "images/hotrolls/salmon-special-flambed.jpg"),
+        createCard("Prawns Tempura with Cucumber", "€12.50", "Camarão tempurá com pepino", "Gluten, Crustaceans", "images/hotrolls/prawns-tempura-cucumber.jpg")
     ];
 
     // ======================== TEMAKI ========================
     const temaki = [
-        createCard("Temaki Salmon Philadelphia", "€9.00", "Cone de salmão com cream cheese", "Fish, Milk", sushiImg),
-        createCard("Temaki Grilled Salmon", "€9.00", "Cone de salmão grelhado", "Fish", sushiImg),
-        createCard("Temaki Hot", "€9.00", "Cone hot roll", "Gluten", sushiImg),
-        createCard("Temaki Shimeji", "€7.50", "Cone de cogumelos (Vegan)", "Vegan", sushiImg)
+        createCard("Temaki Salmon Philadelphia", "€9.00", "Cone de salmão com cream cheese", "Fish, Milk", "images/temaki/temaki-salmon-philadelphia.jpg"),
+        createCard("Temaki Grilled Salmon", "€9.00", "Cone de salmão grelhado", "Fish", "images/temaki/temaki-grilled-salmon.jpg"),
+        createCard("Temaki Hot", "€9.00", "Cone hot roll", "Gluten", "images/temaki/temaki-hot.jpg"),
+        createCard("Temaki Shimeji", "€7.50", "Cone de cogumelos (Vegan)", "Vegan", "images/temaki/temaki-shimeji.jpg")
     ];
 
     // ======================== DESSERTS ========================
     const desserts = [
-        createCard("Hot Banana Nutella", "€10.00", "Banana quente com Nutella", "Gluten", dessertImg),
-        createCard("Hot Banana, Strawberries & Nutella", "€12.00", "Banana e morangos quentes com Nutella", "Gluten", dessertImg),
-        createCard("Hot Kinder Bueno & Nutella", "€12.00", "Kinder Bueno com Nutella", "Gluten", dessertImg)
+        createCard("Hot Banana Nutella", "€10.00", "Banana quente com Nutella", "Gluten", "images/desserts/dessert-hot-banana-nutella.jpg"),
+        createCard("Hot Banana, Strawberries & Nutella", "€12.00", "Banana e morangos quentes com Nutella", "Gluten", "images/desserts/dessert-hot-banana-strawberry.jpg"),
+        createCard("Hot Kinder Bueno & Nutella", "€12.00", "Kinder Bueno com Nutella", "Gluten", "images/desserts/dessert-hot-kinder-nutella.jpg")
     ];
 
     // ======================== DRINKS ========================
     const drinks = [
-        createCard("Coca-Cola", "€3.00", "330ml", "", drinkImg),
-        createCard("Coca-Cola Zero", "€3.00", "330ml", "", drinkImg),
-        createCard("Fanta", "€3.00", "330ml", "", drinkImg),
-        createCard("7 Up", "€3.00", "330ml", "", drinkImg),
-        createCard("Guaraná", "€3.50", "330ml - Brasileiro", "", drinkImg),
-        createCard("Sparkling Water", "€3.00", "Água com gás", "", drinkImg),
-        createCard("Still Water", "€2.75", "Água sem gás", "", drinkImg)
+        createCard("Coca-Cola", "€3.00", "330ml", "", "images/drinks/drink-coca-cola.jpg"),
+        createCard("Coca-Cola Zero", "€3.00", "330ml", "", "images/drinks/drink-coca-zero.jpg"),
+        createCard("Fanta", "€3.00", "330ml", "", "images/drinks/drink-fanta.jpg"),
+        createCard("7 Up", "€3.00", "330ml", "", "images/drinks/drink-7up.jpg"),
+        createCard("Guaraná", "€3.50", "330ml - Brasileiro", "", "images/drinks/drink-guarana.jpg"),
+        createCard("Sparkling Water", "€3.00", "Água com gás", "", "images/drinks/drink-sparkling-water.jpg"),
+        createCard("Still Water", "€2.75", "Água sem gás", "", "images/drinks/drink-still-water.jpg")
     ];
 
     function render(containerId, items) {
@@ -536,7 +555,7 @@
             let allergenHtml = item.allergen ? `<div class="allergen">⚠️ ${item.allergen}</div>` : '';
             html += `
                 <div class="dish-card">
-                    <img class="dish-img" src="${item.img}" alt="${item.name}" loading="lazy">
+                    <img class="dish-img" src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 400 240\\'%3E%3Crect width=\\'400\\' height=\\'240\\' fill=\\'%231a3535\\'/%3E%3Ccircle cx=\\'200\\' cy=\\'120\\' r=\\'40\\' fill=\\'%23e87c2a\\'/%3E%3Ctext x=\\'200\\' y=\\'130\\' text-anchor=\\'middle\\' fill=\\'white\\' font-size=\\'14\\'%3ESUSHIE%3C/text%3E%3C/svg%3E'">
                     <div class="dish-info">
                         <div class="dish-header">
                             <span class="dish-name">${item.name}</span>
